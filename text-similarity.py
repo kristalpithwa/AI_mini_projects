@@ -1,31 +1,23 @@
-
 import streamlit as st
 from sentence_transformers import SentenceTransformer, util
 
-st.set_page_config(
-    page_title="Text Similarity App",
-    page_icon="🧠",
-    layout="centered"
-)
+st.set_page_config(page_title="Text Similarity App", page_icon="🧠", layout="centered")
+
 
 @st.cache_resource
 def load_model():
     return SentenceTransformer("all-MiniLM-L6-v2")
 
+
 model = load_model()
+
 
 st.title("🧠 Text Similarity Checker")
 st.write("Compare two sentences using AI embeddings.")
 
-text1 = st.text_area(
-    "First sentence",
-    placeholder="Enter your first sentence..."
-)
+text1 = st.text_area("First sentence", placeholder="Enter your first sentence...")
 
-text2 = st.text_area(
-    "Second sentence",
-    placeholder="Enter your second sentence..."
-)
+text2 = st.text_area("Second sentence", placeholder="Enter your second sentence...")
 
 if st.button("Calculate Similarity", type="primary"):
 
@@ -34,30 +26,18 @@ if st.button("Calculate Similarity", type="primary"):
 
     else:
         # Convert sentences into embeddings
-        embedding1 = model.encode(
-            text1,
-            convert_to_tensor=True
-        )
+        embedding1 = model.encode(text1, convert_to_tensor=True)
 
-        embedding2 = model.encode(
-            text2,
-            convert_to_tensor=True
-        )
+        embedding2 = model.encode(text2, convert_to_tensor=True)
 
         # Calculate cosine similarity
-        similarity = util.cos_sim(
-            embedding1,
-            embedding2
-        ).item()
+        similarity = util.cos_sim(embedding1, embedding2).item()
 
         st.divider()
 
         st.subheader("Similarity Result")
 
-        st.metric(
-            "Cosine Similarity",
-            f"{similarity:.4f}"
-        )
+        st.metric("Cosine Similarity", f"{similarity:.4f}")
 
         st.progress(max(0.0, min(1.0, (similarity + 1) / 2)))
 
